@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Safety Map | HerVoice</title>
+    <link rel="icon" href="images/smalllogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/FullLogo_Transparent.png" alt="HerVoice Logo">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="report.html">Report Incident</a></li>
+            <li><a href="sos.html" class="sos">SOS</a></li>
+            <li><a href="rights.html">Know Your Rights</a></li>
+            <li><a href="support.html">Support Resources</a></li>
+            <li><a href="map.html" class="active">Map</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <section class="map-page">
+        <div class="map-header">
+            <h1>Safety Heatmap</h1>
+            <p>
+                Areas with higher report density appear warmer.
+                Individual reports are never shown.
+            </p>
+        </div>
+
+        <div id="map"></div>
+    </section>
+
+    <script src="firebase-config.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = window.HERVOICE_FIREBASE_CONFIG;
+
+        if (!firebaseConfig) {
+            throw new Error("Missing Firebase config. Create firebase-config.js from firebase-config.example.js.");
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.firestoreDB = db;
+        window.firestoreCollection = collection;
+        window.firestoreGetDocs = getDocs;
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

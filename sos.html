@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SOS Support | HerVoice</title>
+    <link rel="stylesheet" href="sos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <img src="images/FullLogo_Transparent.png" alt="HerVoice Logo">
+    </div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="report.html">Report Incident</a></li>
+        <li><a href="sos.html" class="sos">SOS</a></li>
+        <li><a href="rights.html">Know Your Rights</a></li>
+        <li><a href="support.html">Support Resources</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="about.html">About</a></li>
+    </ul>
+</nav>
+
+<section class="sos-hero">
+    <h1>You Are Not Alone</h1>
+    <p>If you're in immediate danger, call 100 or 181 right now.</p>
+</section>
+
+<!-- CHATBOX -->
+<div class="chat-container">
+    <div class="chat-header">
+        💜 HerVoice Counselling Bot
+    </div>
+
+    <div class="chat-messages" id="messages">
+        <div class="bot-message">
+            Hi. I'm here to support you. Tell me what’s happening.
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

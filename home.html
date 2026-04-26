@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hervoice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="images/smalllogo.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/FullLogo_Transparent.png" alt="HerVoice Logo">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="report.html">Report Incident</a></li>
+            <li><a href="sos.html" class="sos">SOS</a></li>
+            <li><a href="rights.html">Know Your Rights</a></li>
+            <li><a href="support.html">Support Resources</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="carousel">
+    <div class="carousel-track">
+        <div class="slide">
+            <img src="images/slide1.png" alt="Slide 1">
+        </div>
+        <div class="slide">
+            <img src="images/slide2.png" alt="Slide 2">
+        </div>
+        <div class="slide">
+            <img src="images/slide3.png" alt="Slide 3">
+        </div>
+    </div>
+
+    <button class="carousel-btn prev">&#10094;</button>
+    <button class="carousel-btn next">&#10095;</button>
+</div>
+
+<div class="tag">
+    <div class="taginner">
+        <h1>Your voice matters! Report safely. Stay protected.</h1>
+    </div>
+
+    <div class="taglower">
+        <p>
+            A secure platform to report harassment, access support,
+            and view unsafe areas in your zone.
+        </p>
+    </div>
+
+    <div class="buttonfortag">
+        <button aria-label="Report Incident" onclick="goToReport()">
+            <i class="fa-solid fa-microphone"></i>
+        </button>
+
+        <button aria-label="SOS Call" onclick="window.location.href='sos.html'">
+            <i class="fa-solid fa-phone"></i>
+        </button>
+    </div>
+</div>
+
+
+<div class="why">
+    <div class="left">
+        <h2>Why HerVoice?</h2>
+    </div>
+
+    <div class="right glass">
+        <ul>
+            <li>100% Anonymous Reporting</li>
+            <li>AI Counselling Chatbot</li>
+            <li>Secure and Confidential</li>
+            <li>Location-Based Safety Map</li>
+        </ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

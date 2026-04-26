@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Incident | HerVoice</title>
+    <link rel="icon" href="images/smalllogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="report.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/FullLogo_Transparent.png" alt="HerVoice Logo">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="report.html" class="active">Report Incident</a></li>
+            <li><a href="sos.html" class="sos">SOS</a></li>
+            <li><a href="rights.html">Know Your Rights</a></li>
+            <li><a href="support.html">Support Resources</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <section class="report-page">
+        <div class="report-header">
+            <h1>Report an Incident</h1>
+            <p>
+                Select the location, type of harassment, and time of the incident.
+                Your report remains anonymous.
+            </p>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="report-form glass">
+            <div class="form-group">
+                <label>Type of Harassment</label>
+                <select id="incidentType">
+                    <option value="">Select type</option>
+                    <option value="Eve teasing">Eve teasing</option>
+                    <option value="Stalking">Stalking</option>
+                    <option value="Verbal abuse">Verbal abuse</option>
+                    <option value="Physical harassment">Physical harassment</option>
+                    <option value="Online harassment">Online harassment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Time of Incident</label>
+                <input type="datetime-local" id="incidentTime">
+            </div>
+
+            <button id="submitReport">Submit Report</button>
+        </div>
+    </section>
+
+    <script src="firebase-config.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = window.HERVOICE_FIREBASE_CONFIG;
+
+        if (!firebaseConfig) {
+            throw new Error("Missing Firebase config. Create firebase-config.js from firebase-config.example.js.");
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.serverTimestamp = serverTimestamp;
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #ead8ff;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 64px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #efe3ff, #dcc6ff);
+}
+
+.logo img {
+    height: 172px;
+    margin-top: -6px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #3b235e;
+    font-weight: 600;
+}
+
+.nav-links li a:hover {
+    color: #5b35a5;
+}
+
+.active {
+    color: #8a2be2;
+}
+
+/* HERO */
+.about-hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #ffffff, #cfa9ff);
+}
+
+.about-hero h1 {
+    font-size: 42px;
+    color: #4b1e82;
+}
+
+.about-hero p {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #3b235e;
+}
+
+/* SECTION */
+.about-section {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* CARDS */
+.about-card {
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(90, 50, 160, 0.25);
+    transition: 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.about-card h2 {
+    color: #4b1e82;
+    margin-bottom: 15px;
+}
+
+.about-card p,
+.about-card li {
+    color: #3b235e;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.about-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.about-card ul li::before {
+    content: "✦ ";
+    color: #8a2be2;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #dcc6ff;
+    color: #3b235e;
+    font-weight: 500;
+}
